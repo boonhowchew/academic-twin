@@ -60,6 +60,15 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:100;background:rgba(243,240,233,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.langbar{background:var(--ink);color:#c9d6e0;font-size:12.5px}
+.lb{display:flex;justify-content:flex-end;align-items:center;gap:2px 14px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
+.lb-l{color:#9fb3c4;font-weight:600}
+.lb a{color:#e8eef3;text-decoration:none;font-weight:600;padding:2px 0;border-bottom:2px solid transparent}
+.lb a:hover,.lb a:focus-visible{border-bottom-color:#e8eef3}
+.lb a[aria-current="true"]{color:#fff;border-bottom-color:var(--gold)}
+.lb select{background:transparent;color:#e8eef3;border:1px solid #4a6178;font:inherit;font-weight:600;padding:1px 4px;max-width:150px}
+.lb select option{color:var(--ink);background:#fff}
+@media (max-width:560px){.lb{justify-content:flex-start;gap:2px 12px}.lb-l{display:none}}
 .hd{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
 .brand-mark{width:48px;height:40px;background:var(--ink);color:var(--white);display:grid;place-items:center;font-family:var(--serif);font-size:14px;letter-spacing:.02em}
@@ -577,8 +586,9 @@ html.map-lock,html.map-lock body{overflow:hidden}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
+ <div class="langbar"><div class="wrap lb" role="group" aria-label="Language"><span class="lb-l">Language</span><a href="#" data-lang="en" lang="en">English</a><a href="#" data-lang="zh-CN" lang="zh-Hans">中文</a><a href="#" data-lang="ms" lang="ms">Bahasa Melayu</a><label class="skip" for="lang-more">More languages</label><select id="lang-more" title="Machine translation by Google Translate; names and terms may be translated imperfectly"><option value="">More languages</option><option value="id">Bahasa Indonesia</option><option value="zh-TW">繁體中文</option><option value="ta">தமிழ்</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="fil">Filipino</option><option value="my">မြန်မာ</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="nl">Nederlands</option></select></div></div>
  <div class="wrap hd">
-  <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">BHC</span><span class="brand-name"><b>Boon How Chew</b><i>Academic Digital Twin</i></span></a>
+  <a class="brand notranslate" href="#overview" translate="no"><span class="brand-mark" aria-hidden="true">BHC</span><span class="brand-name" translate="no"><b>Boon How Chew</b><i>Academic Digital Twin</i></span></a>
   <nav class="nav" aria-label="Main">
    <a href="#overview" data-v="overview">Overview</a>
    <a href="#narrative" data-v="narrative">Narrative CV</a>
@@ -598,7 +608,7 @@ html.map-lock,html.map-lock body{overflow:hidden}
  <div class="hero"><div class="wrap hero-grid">
   <div>
    <div class="fields" id="fields"></div>
-   <h1><span class="pre">Professor Dr.</span>Boon How Chew <small lang="zh">周文豪</small></h1>
+   <h1><span class="pre">Professor Dr.</span><span translate="no" class="notranslate">Boon How Chew</span> <small lang="zh" translate="no" class="notranslate">周文豪</small></h1>
    <p class="role">Professor of Family Medicine and Consultant Family Medicine Specialist</p>
    <p class="org">Universiti Putra Malaysia<br>MD, MMed (Family Medicine), PhD</p>
    <p class="mission" id="mission"></p>
@@ -1575,6 +1585,18 @@ function mapView(){
  applyZ();
 }
 
+/* ---------- language: Google Translate of the public copy ---------- */
+var PUB='https://boonhowchew.github.io/academic-twin/',PUBT='https://boonhowchew-github-io.translate.goog/academic-twin/';
+function curLang(){try{if(/translate\.goog$/.test(location.hostname)){var m=/[?&]_x_tr_tl=([^&]+)/.exec(location.search);return m?decodeURIComponent(m[1]):'en'}}catch(e){}return 'en'}
+function langURL(l){var h=location.hash||'';return l==='en'?PUB+h:PUBT+'?_x_tr_sl=en&_x_tr_tl='+encodeURIComponent(l)+'&_x_tr_hl='+encodeURIComponent(l)+'&_x_tr_pto=wapp'+h}
+function langSetup(){
+ var cur=curLang(),bar=document.querySelector('.lb');if(!bar)return;
+ var inT=/translate\.goog$/.test(location.hostname);
+ bar.querySelectorAll('a[data-lang]').forEach(function(a){if(a.dataset.lang===cur)a.setAttribute('aria-current','true');a.href=langURL(a.dataset.lang);if(!inT)a.target='_blank';a.rel='noopener'});
+ var sel=$('lang-more');if([].some.call(sel.options,function(o){return o.value===cur&&cur!=='en'}))sel.value=cur;
+ bar.addEventListener('click',function(e){var a=e.target.closest('a[data-lang]');if(!a)return;e.preventDefault();if(a.dataset.lang===cur)return;var u=langURL(a.dataset.lang);if(inT||location.href.indexOf(PUB)===0)location.href=u;else window.open(u,'_blank','noopener')});
+ sel.addEventListener('change',function(){if(!sel.value)return;var u=langURL(sel.value);if(inT||location.href.indexOf(PUB)===0)location.href=u;else window.open(u,'_blank','noopener')});
+}
 /* ---------- site-wide search ---------- */
 var SQ='',SHITS=[];
 var SPAGES=[['roles','Four roles'],['overview','Overview'],['narrative','Narrative CV'],['impact','Impact'],['resources','Tools and resources']];
@@ -1683,7 +1705,7 @@ function roles(){
 }
 
 function renderAll(){index();overview();narrative();impact();syncRecordControls();renderRecord();resources();buildCV()}
-heroPhotos();index();overview();mapView();narrative();roles();impact();recordSetup();resources();builderSetup();pdfSetup();searchSetup();route();
+heroPhotos();index();overview();mapView();narrative();roles();impact();recordSetup();resources();builderSetup();pdfSetup();searchSetup();langSetup();route();
 /* optional refresh: a newer cv-data.json placed beside this page replaces the built-in data */
 try{if(!framed&&location.protocol.indexOf('http')===0)fetch('cv-data.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.records&&j.updated>D.updated){D=j;renderAll()}}).catch(function(){})}catch(e){}
 })();
