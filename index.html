@@ -1586,14 +1586,14 @@ function mapView(){
 }
 
 /* keep his name as written when the page is machine-translated */
-var NAME_RE=/(Boon[- ]How Chew|Chew Boon[- ]How|Chew,? ?B\.? ?H\.?(?![a-z])|周文豪)/;
+var NAME_RE=/(Boon[- ]How Chew|Chew Boon[- ]How|Chew,? ?B\.? ?H\.?(?![a-z])|周文豪)/,NAME_ZH=false;
 function protectNames(root){
  if(!root||!root.querySelectorAll)return;
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!NAME_RE.test(n.nodeValue))return NodeFilter.FILTER_REJECT;var p=n.parentElement;if(!p||p.closest('.notranslate,[translate="no"],script,style,textarea,input,select,option'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}}),list=[],n;
  while(n=w.nextNode())list.push(n);
- list.forEach(function(t){var parts=t.nodeValue.split(NAME_RE),f=document.createDocumentFragment();parts.forEach(function(s,i){if(!s)return;if(i%2){var sp=document.createElement('span');sp.className='notranslate';sp.setAttribute('translate','no');sp.textContent=s;f.appendChild(sp)}else f.appendChild(document.createTextNode(s))});t.parentNode.replaceChild(f,t)});
+ list.forEach(function(t){var parts=t.nodeValue.split(NAME_RE),f=document.createDocumentFragment();parts.forEach(function(s,i){if(!s)return;if(i%2){var sp=document.createElement('span');sp.className='notranslate';sp.setAttribute('translate','no');sp.textContent=(NAME_ZH&&/^(Boon[- ]How Chew|Chew Boon[- ]How)$/.test(s))?'周文豪':s;f.appendChild(sp)}else f.appendChild(document.createTextNode(s))});t.parentNode.replaceChild(f,t)});
 }
-function nameGuard(){protectNames(document.body);try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)protectNames(x);else if(x.nodeType===3&&x.parentElement)protectNames(x.parentElement)})})}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
+function nameGuard(){NAME_ZH=/^zh/i.test(curLang());if(NAME_ZH){var im=$('portrait');if(im){im.alt='周文豪教授的照片';im.setAttribute('translate','no')}}protectNames(document.body);try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)protectNames(x);else if(x.nodeType===3&&x.parentElement)protectNames(x.parentElement)})})}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 /* ---------- language: Google Translate of the public copy ---------- */
 var PUB='https://boonhowchew.github.io/academic-twin/',PUBT='https://boonhowchew-github-io.translate.goog/academic-twin/';
 function curLang(){try{if(/translate\.goog$/.test(location.hostname)){var m=/[?&]_x_tr_tl=([^&]+)/.exec(location.search);return m?decodeURIComponent(m[1]):'en'}}catch(e){}return 'en'}
