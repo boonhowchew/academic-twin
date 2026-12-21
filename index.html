@@ -764,7 +764,7 @@ html.map-lock,html.map-lock body{overflow:hidden}
  <div class="ledger"><div class="wrap ledger-grid" id="ledger"></div></div>
 
  <div class="wrap">
-  <section class="sec" aria-labelledby="h-pub"><h2 id="h-pub">What he has published</h2>
+  <section class="sec" aria-labelledby="h-pub"><h2 id="h-pub">His work, now and over time</h2>
    <p class="pub-all" id="pub-all"></p>
    <div class="card yr-card"><h3 id="yr-h"></h3><p class="sub" id="yr-sub"></p>
     <div class="yr-grid"><div><h4>Publications</h4><div id="yr-pubs"></div></div><div><h4>Key activities</h4><div id="yr-acts"></div></div></div>
@@ -1176,7 +1176,7 @@ function thisYear(){var PUB=[['journal','Journal articles'],['book','Books and e
  var also=[],ip=inY(Y,'ip').length,cpd=inY(Y,'cpd').length,sv=inY(Y,'supervision').length,intl=yrRecs.filter(function(r){return r.c==='service'&&/^International request/.test(strip(r.t))}).length;
  if(ip)also.push(ip+' works registered for copyright');if(sv)also.push(sv+' postgraduate students supervised from '+Y);if(intl)also.push(intl+' requests from abroad to use or build on his work');if(cpd)also.push(cpd+' professional development courses');
  $('yr-also').innerHTML=also.length?'<b>Also in '+Y+':</b> '+esc(also.join('; '))+'.':'';
- var nj=count('journal');$('pub-all').innerHTML='These are highlights. <a href="#record" id="pub-all-a">See all '+nj+' journal articles and the rest of his record</a>, with search and filters.';
+ $('pub-all').innerHTML='These are highlights. <a href="#record" id="pub-all-a">See the full record of his publications, talks, roles and other work</a>, with search and filters.';
  $('pub-all-a').addEventListener('click',function(e){e.preventDefault();openRecord({cat:'journal'})});
 }
 function sdgWheel(){var Z=D.sdg;if(!Z||!$('sdg-svg'))return;var A=Z.all,Mp=Z.map,cx=180,cy=180,R=172,r=96,n=A.length,step=2*Math.PI/n,svg='',lit=A.filter(function(g){return Mp[g[0]]});
