@@ -322,6 +322,13 @@ figure{margin:0}
 .narr-nav a{padding:7px 10px;text-decoration:none;color:var(--ink2);border-left:3px solid var(--line);font-weight:600;line-height:1.3}
 .narr-nav a:hover{border-left-color:var(--gold);color:var(--blue)}
 .narr-nav a.sub{font-weight:400;padding-left:20px;font-size:13.5px}
+.narr-nav a.on{border-left-color:var(--gold);color:var(--blue);background:var(--white)}
+.narr-nav a.in{border-left-color:#d8b878}
+.imp-lay{display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px}
+.imp-nav{margin-top:48px;top:calc(var(--hh,100px) + 16px)}
+@media (max-width:1100px){.imp-lay{grid-template-columns:1fr;gap:0}.imp-nav{position:sticky;top:var(--hh,0px);z-index:50;margin:0 -24px;padding:6px 24px;display:flex;gap:4px;overflow-x:auto;max-height:none;background:rgba(243,240,233,.97);border-bottom:1px solid var(--line);scrollbar-width:thin}.imp-nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.imp-nav a.sub{padding-left:10px;font-weight:600;font-size:13.5px;color:var(--muted)}.imp-nav a.on{border-bottom-color:var(--gold);background:transparent}.imp-nav a.in{border-bottom-color:#e7d3a6}}
+@media print{.imp-nav{display:none}.imp-lay{display:block}}
+@media (max-width:860px){.narr-nav.imp-nav{position:sticky;display:flex;grid-template-columns:none}.narr-nav.imp-nav a.sub{display:block}}
 .narr-nav a.sub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
 .narr-nav .nn{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;color:#7a5414;background:#fbf1de;border:1px solid #e8cf9f;border-radius:10px;padding:1px 7px;white-space:nowrap}
 .narr-body .case{border-top:1px solid var(--line);padding:22px 0 8px;margin-top:6px}
@@ -903,7 +910,7 @@ html.map-lock,html.map-lock body{overflow:hidden}
 
 <div class="view" id="v-impact">
  <div class="page-head"><div class="wrap"><h1>Impact</h1><p>His record mapped onto the Interactive Integrated Research Impact Framework (I2RIF), which he built from DORA’s Building Blocks for Impact, the ASEAN Primary Care Research Excellence Framework (APREF) and Trinity College Dublin’s Researcher Impact Framework. The conventional counts follow below.</p></div></div>
- <div class="wrap">
+ <div class="wrap imp-lay"><nav class="narr-nav imp-nav" id="imp-nav" aria-label="Sections on this page"></nav><div class="imp-body">
   <section class="sec" aria-labelledby="h-i2"><h2 id="h-i2">His record on the I2RIF grid</h2>
    <p class="lede">DORA’s nine building blocks sit on two axes: how far the influence reaches (rows) and who it reaches (columns). Each block counts the CV entries, programmes, tools and impact case studies that serve as evidence for it, and darker blocks hold more. Select a block to see its evidence; an entry can count in more than one block. The mapping follows set rules for each CV category, so treat it as a starting point for a narrative, not a score.</p>
    <div class="i2-bar"><span class="label">Career pathway</span><div class="i2-paths" id="i2-paths" role="group" aria-label="Career pathway"></div></div>
@@ -924,17 +931,17 @@ html.map-lock,html.map-lock body{overflow:hidden}
   <section class="sec" aria-labelledby="h-conv"><h2 id="h-conv">Conventional metrics</h2>
    <p class="lede">The usual counts of funding, outputs, supervision and service, laid out in sections like those of Malaysia’s Research Assessment instrument (MyRA). Figures come from the CV; this is not an official MyRA submission.</p>
    <div class="conv-grid" id="conv-ledger"></div>
-   <div class="two">
+   <div class="two" id="imp-fund">
     <div class="card chart"><h3>Research funding by start year</h3><p class="sub" id="fund-sub"></p><div id="fund-years"></div></div>
     <div class="card"><h3>Where the funding came from</h3><p class="sub">Recorded amounts by type of funder.</p><ul class="bars" id="fund-src"></ul><h3 style="margin-top:22px">His role on the funded projects</h3><div class="stack" id="fund-role"></div><ul class="legend" id="fund-role-l"></ul></div>
    </div>
    <div class="card inc-card" id="income"></div>
-   <div class="two dim-two">
+   <div class="two dim-two" id="imp-dim">
     <div class="card chart"><h3>Papers and citations by year</h3><p class="sub" id="dim-sub"></p><div id="dim-yr"></div></div>
     <div class="card chart"><h3>Citation impact compared with the field</h3><p class="sub" id="dim-sub2"></p><div class="dim-big" id="dim-big"></div><div id="dim-fcr"></div></div>
    </div>
    <p class="foot-note dim-note" id="dim-note"></p>
-   <div class="card myra-card"><div class="card-h"><h3>MyRA-style summary</h3><div class="dl-row dl"><button class="btn small ghost" type="button" id="dl-myra">Download the summary as PDF</button><span class="dl-st" aria-live="polite"></span></div></div><p class="sub">Select an indicator to open its entries in the record.</p><div class="tbl-scroll"><table class="myra" id="myra"></table></div></div>
+   <div class="card myra-card" id="imp-myra"><div class="card-h"><h3>MyRA-style summary</h3><div class="dl-row dl"><button class="btn small ghost" type="button" id="dl-myra">Download the summary as PDF</button><span class="dl-st" aria-live="polite"></span></div></div><p class="sub">Select an indicator to open its entries in the record.</p><div class="tbl-scroll"><table class="myra" id="myra"></table></div></div>
   </section>
   <section class="sec" aria-labelledby="h-comm"><div class="card-h sec-h"><h2 id="h-comm">Community impact</h2><div class="dl-row dl"><button class="btn small ghost" type="button" id="dl-comm">Download community impact as PDF</button><span class="dl-st" aria-live="polite"></span></div></div>
    <p class="lede">Projects that took his research into communities, rated on a five-level scale of community change: from building a relationship, through measured gains in knowledge and skills, to a community that sustains the change on its own. Each card says who the community is, what he did, what changed and what evidence would confirm it. The levels are suggestions to confirm against that evidence.</p>
@@ -942,6 +949,7 @@ html.map-lock,html.map-lock body{overflow:hidden}
    <div class="comm" id="comm"></div>
    <p class="foot-note">The scale is the community network rating in Appendix A of the Malaysia Research Assessment Instrument (MyRA) glossary, 2023 amendment, updated 19 December 2024, used for knowledge and technology diffusion projects (Section G6). Projects at level 3 or above count as communities that benefited.</p>
   </section>
+ </div>
  </div>
 </div>
 
@@ -1049,6 +1057,7 @@ function show(v){
  VIEWS.forEach(function(x){$('v-'+x).classList.toggle('on',x===v)});
  document.querySelectorAll('.nav a').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);
+ if(typeof spyRun==='function')setTimeout(function(){setHH();spyRun()},60);
 }
 function route(){show((location.hash||'#overview').slice(1))}
 window.addEventListener('hashchange',route);
@@ -1354,6 +1363,7 @@ function conventional(){
  var co=tot-pi;
  $('fund-role').innerHTML='<i style="background:#0b4779;width:'+(pi/tot*100)+'%" title="Principal investigator: '+money(pi)+'"></i><i style="background:#bdcad3;width:'+(co/tot*100)+'%" title="Co-investigator or other role: '+money(co)+'"></i>';
  $('fund-role-l').innerHTML='<li style="--c:#0b4779">Principal investigator<b>'+money(pi)+'</b></li><li style="--c:#bdcad3">Co-investigator or other role<b>'+money(co)+'</b></li>';
+ impNav();
  if(D.income&&$('income')){var I=D.income;$('income').innerHTML='<h3>Income for the university</h3><p class="sub">'+esc(I.intro)+'</p><div class="inc-grid"><div><h4>Initiatives he led <span>'+I.led.length+'</span></h4><ol class="inc-led">'+I.led.map(function(x){return '<li><b>'+esc(x.t)+'</b> <em>'+esc(x.y)+'</em><p>'+esc(x.d)+'</p></li>'}).join('')+'</ol></div><div><h4>As a contributing member <span>'+I.member.length+'</span></h4><ul class="inc-mem">'+I.member.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(I.mentor?'<p class="sub">'+esc(I.mentor)+'</p>':'')+'<p class="sub"><a href="#record" data-inc="1">Open the records flagged as income to UPM</a></p></div></div>';
   if(!conventional.ib){conventional.ib=1;$('income').addEventListener('click',function(e){var a=e.target.closest('a[data-inc]');if(a){e.preventDefault();openRecord({q:'income to UPM',scope:'all'})}})}}
  if(D.dim)dimCharts();
@@ -1368,6 +1378,23 @@ function conventional(){
  $('myra').innerHTML='<thead><tr><th scope="col">Indicator</th><th scope="col">Figure</th></tr></thead>'+rows.map(function(s){return '<tbody><tr class="sec-row"><th scope="rowgroup" colspan="2">'+esc(s[0])+'</th></tr>'+s[1].map(function(r){return '<tr><td>'+(r[3]?r[3]:r[2]?'<a href="#record" data-cat="'+r[2]+'">'+esc(r[0])+'</a>':esc(r[0]))+'</td><td>'+esc(String(r[1]))+'</td></tr>'}).join('')+'</tbody>'}).join('');
  if(!conventional.bound){conventional.bound=1;$('myra').addEventListener('click',function(e){var a=e.target.closest('a[data-cat]');if(a){e.preventDefault();openRecord({cat:a.dataset.cat})}})}
 }
+
+/* ---------- side menus: highlight the section in view ---------- */
+function setHH(){var h=document.querySelector('.site-header');var v=h&&getComputedStyle(h).position==='sticky'?h.getBoundingClientRect().height:0;document.documentElement.style.setProperty('--hh',Math.round(v)+'px')}
+var SPY=[];
+function spyNav(nav){SPY.push(nav);spyRun()}
+function spyRun(){var hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||0,line=hh+(window.innerWidth<=1100?70:40);
+ SPY.forEach(function(nav){if(!nav.offsetParent)return;var links=[].slice.call(nav.querySelectorAll('a[data-t]')),cur=null;
+  links.forEach(function(a){var el=document.getElementById(a.dataset.t);if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top<=line)cur=a});
+  if(!cur)cur=links[0];var par=cur;if(cur.classList.contains('sub')){var i=links.indexOf(cur);while(i>0&&links[i].classList.contains('sub'))i--;par=links[i]}
+  links.forEach(function(a){var on=a===cur;a.classList.toggle('on',on);a.classList.toggle('in',a===par&&!on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  if(window.innerWidth<=1100&&nav.scrollWidth>nav.clientWidth&&cur.dataset.t!==nav.dataset.last){nav.dataset.last=cur.dataset.t;nav.scrollTo({left:cur.offsetLeft-24,behavior:'smooth'})}})}
+(function(){var tick=0;window.addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;spyRun()})}},{passive:true});window.addEventListener('resize',function(){setHH();spyRun()});setHH()})();
+function impNav(){var nav=$('imp-nav');if(!nav||nav.dataset.b)return;nav.dataset.b=1;
+ var items=[['h-i2','I2RIF grid'],['h-sdg','Sustainable Development Goals'],['h-conv','Conventional metrics'],['imp-fund','Research funding',1],['income','Income for the university',1],['imp-dim','Papers and citations',1],['imp-myra','MyRA-style summary',1],['h-comm','Community impact']];
+ nav.innerHTML=items.map(function(n){return '<a href="#impact" data-t="'+n[0]+'"'+(n[2]?' class="sub"':'')+'>'+esc(n[1])+'</a>'}).join('');
+ nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var el=$(a.dataset.t),hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||0,off=hh+(window.innerWidth<=1100?nav.offsetHeight+12:16);window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'})})});
+ spyNav(nav)}
 
 /* ---------- narrative ---------- */
 function blocksHTML(b){var out='',open=false;b.forEach(function(x){if(x[0]==='li'){if(!open){out+='<ul>';open=true}out+='<li>'+x[1]+'</li>'}else{if(open){out+='</ul>';open=false}out+='<p>'+x[1]+'</p>'}});if(open)out+='</ul>';return out}
@@ -1388,7 +1415,7 @@ function narrative(){
  body+='<p class="no-pdf" style="font-family:var(--sans);font-size:14px">Need this as a document? <a href="#cv-builder">Build the narrative CV</a>.</p>';
  $('narr-body').innerHTML=body;coNetBind($('narr-body'));
  $('narr-nav').innerHTML=nav.map(function(n){return '<a href="#narrative" data-t="'+n[0]+'"'+(n[2]?' class="sub"':'')+'>'+(n[3]?'<span class="nn">'+esc(n[3])+'</span>':'')+esc(n[1])+'</a>'}).join('');
- $('narr-nav').querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$(a.dataset.t).scrollIntoView()})});
+ $('narr-nav').querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$(a.dataset.t).scrollIntoView()})});spyNav($('narr-nav'));
  $('narr-body').querySelectorAll('.ev button').forEach(function(b){b.addEventListener('click',function(){openRecord({cat:b.dataset.cat})})});
 }
 
