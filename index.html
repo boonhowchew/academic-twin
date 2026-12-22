@@ -1132,7 +1132,7 @@ function overview(){
  var SOC={'LinkedIn':1,'X (Twitter)':1,'Facebook':1,'Bluesky':1},SITE={'His books on Google Books':1,'Meta-Journal Hour on YouTube':1,'Tools hub on GitHub Pages':1,'Research methods site (CERM)':1};
  var lk=function(l){return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'};
  (function(){var G=D.gallery||[],tr=$('gal-track');if(!tr)return;if(!G.length){tr.closest('section').style.display='none';return}
-  tr.innerHTML=G.map(function(g,i){return '<figure class="gal-item" style="width:min(86vw,'+Math.round(320*g.w/g.h)+'px)"><img src="'+g.s+'" alt="'+esc(g.t)+'" loading="lazy" width="'+g.w+'" height="'+g.h+'"><figcaption><b>'+esc(g.d)+'</b>'+esc(g.t)+'</figcaption></figure>'}).join('');
+  tr.innerHTML=G.map(function(g,i){return '<figure class="gal-item" style="width:min(86vw,'+Math.round(240*g.w/g.h)+'px)"><img src="'+g.s+'" alt="'+esc(g.t)+'" loading="lazy" width="'+g.w+'" height="'+g.h+'"><figcaption><b>'+esc(g.d)+'</b>'+esc(g.t)+'</figcaption></figure>'}).join('');
   var items=tr.children,cnt=$('gal-count');
   function cur(){var x=tr.scrollLeft,best=0;for(var i=0;i<items.length;i++){if(Math.abs(items[i].offsetLeft-tr.offsetLeft-x)<Math.abs(items[best].offsetLeft-tr.offsetLeft-x))best=i}return best}
   function upd(){cnt.textContent=(cur()+1)+' of '+items.length}
