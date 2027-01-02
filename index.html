@@ -307,6 +307,8 @@ figure{margin:0}
 .res .nolink p,.res a p{font-size:14.5px;color:var(--slate)}
 .res .nolink u,.res a u{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--blue)}
 .find{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:20px 28px;align-items:start;margin-top:22px}
+.find>.find-g:nth-child(1){grid-column:1;grid-row:1/span 2}.find>.find-g:nth-child(2){grid-column:2;grid-row:1}.find>.find-g:nth-child(3){grid-column:3;grid-row:1}.find>.find-g:nth-child(4){grid-column:2/span 2;grid-row:2}.find>.find-g:nth-child(4) .find-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.find>.find-g:nth-child(n){grid-column:auto;grid-row:auto}.find>.find-g:nth-child(1){grid-column:1/-1}}
 .find-g h3{font-family:var(--sans);font-size:12.5px;font-weight:800;color:var(--bright);margin:0 0 8px}
 .find-l{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .find-g:first-child .find-l{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -811,15 +813,23 @@ html.map-lock,html.map-lock body{overflow:hidden}
 
 .chip.pct{background:#eaf3ec;color:#1f5d34;border:1px solid #bcd9c4;text-decoration:none}
 a.chip.pct:hover,a.chip.pct:focus-visible{background:#d8ebdd}
-.reach-two{align-items:start}
-.reach-list{list-style:none;padding:0;margin:8px 0 0}
+.reach-info,.reach-top,.reach-up{margin-bottom:22px}
+.reach-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:10px 0 18px}
+.reach-kpi b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;color:var(--blue)}
+.reach-kpi span{font-size:13.5px;color:var(--slate)}
+.reach-bar{display:flex;height:22px;gap:2px;margin:4px 0 12px}
+.reach-bar i{display:block;min-width:4px}
+.reach-key{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;font-size:14px}
+.reach-key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.reach-key span{color:var(--muted)}
+.reach-list{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.reach-gs{columns:2;column-gap:32px;margin-top:6px}
+.reach-gs .reach-g{break-inside:avoid;border-top:1px solid var(--line);padding:10px 0}
+@media (max-width:800px){.reach-list{grid-template-columns:minmax(0,1fr)}.reach-gs{columns:1}.reach-kpi{grid-template-columns:minmax(0,1fr)}.reach-key{grid-template-columns:minmax(0,1fr)}}
 .reach-list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line,#e3e7ec);font-size:14px;line-height:1.45}
-.reach-list li:first-child{border-top:0}
 .reach-list .chip{flex:0 0 auto;min-width:64px;text-align:center}
 .reach-list a{color:inherit}
 .reach-v{display:inline-block;margin-left:4px;font-size:12.5px;color:var(--muted,#5b6773)!important}
-.reach-g{padding:8px 0;border-top:1px solid var(--line,#e3e7ec)}
-.reach-g:first-of-type{border-top:0}
 .reach-g h4{margin:0 0 4px;font-size:14.5px}
 .reach-g h4 a{color:inherit}
 .reach-g ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
@@ -1221,7 +1231,8 @@ function overview(){
   if(!tr.dataset.bound){tr.dataset.bound=1;tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
   var tm;tr.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(upd,80)},{passive:true})}upd();
  })();
- $('find').innerHTML=[['Research profiles and listings',P.links.filter(function(l){return !SOC[l[0]]&&!SITE[l[0]]})],['Social media',P.links.filter(function(l){return SOC[l[0]]})],['His websites',P.links.filter(function(l){return SITE[l[0]]})]].filter(function(g){return g[1].length}).map(function(g){return '<div class="find-g"><h3>'+esc(g[0])+'</h3><div class="find-l">'+g[1].map(lk).join('')+'</div></div>'}).join('');
+ var PRO=['ORCID','Scopus','Web of Science','Google Scholar','OpenAlex','Peer review record on Web of Science (formerly Publons)','Royal Society résumé on BIP! Scholar','ResearchGate','Frontiers Loop','Academia.edu','Cureus'],RNK=['World’s Top 2% Scientists profile (TopSciNet)','Top Researchers List','Citation impact on Rankless'],ord=function(L,l){var i=L.indexOf(l[0]);return i<0?99:i},pick=function(L){return P.links.filter(function(l){return !SOC[l[0]]&&!SITE[l[0]]&&(L===PRO?RNK.indexOf(l[0])<0:L.indexOf(l[0])>=0)}).sort(function(a,b){return ord(L,a)-ord(L,b)})};
+ $('find').innerHTML=[['Research profiles',pick(PRO)],['Rankings and citation listings',pick(RNK)],['Social media',P.links.filter(function(l){return SOC[l[0]]})],['His websites',P.links.filter(function(l){return SITE[l[0]]})]].filter(function(g){return g[1].length}).map(function(g){return '<div class="find-g"><h3>'+esc(g[0])+'</h3><div class="find-l">'+g[1].map(lk).join('')+'</div></div>'}).join('');
  var d=new Date(D.updated+'T00:00:00');
  if($('hero-upd'))$('hero-upd').textContent='Profile updated '+longDate(D.updated)+'. Citation metrics: Google Scholar, Scopus and Web of Science as of '+M0().asof+(M0().openalex?'; OpenAlex as of '+longDate(M0().openalex.asof):'')+'.';
  (function(){var t=new Date(),n=new Date(t.getFullYear(),t.getMonth()+(t.getDate()>=2?1:0),2),el=$('foot-auto');if(el)el.innerHTML='<b>A self-updating academic digital twin</b>This site is the online CV of Professor Dr. Boon How Chew, kept up to date by itself. On the 2nd of every month it is refreshed from his records in Google Drive: his CV, citation metrics and new works. In between, the dates, durations, year ranges and charts move on with the calendar. Next scheduled refresh: '+n.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.'})();
@@ -1255,10 +1266,15 @@ function i2items(id){var out={};I2G.forEach(function(g){out[g[0]]=[]});
   out[rec[0]].push(m);out[rec[0]].sort(function(a,b){return (b.y||0)-(a.y||0)})});
  return out}
 function reach(){var X=D.reach,el=$('reach');if(!X||!el||el.dataset.b)return;el.dataset.b=1;var S=X.stats;
+ var W=[['uses','Use it','applied his method, tool, data or definition',S.uses,'var(--green)'],['tests','Test or compare','set their own results against his',S.tests,'var(--blue)'],['describes','Describe it','report a specific finding of his',S.describes,'var(--gold)'],['mentions','Mention it','cite it in passing',S.mentions,'var(--line)']],tot=W.reduce(function(s,w){return s+w[3]},0);
+ var info='<div class="card reach-info"><h3>How other papers cite him</h3><div class="reach-kpi"><div><b>'+fmt(S.citing)+'</b><span>papers citing his work</span></div><div><b>'+fmt(S.citing2026)+'</b><span>of them published in 2026, his highest year</span></div><div><b>'+fmt(S.uses+S.tests)+'</b><span>of '+fmt(S.read)+' citations read use or test his work (about '+Math.round((S.uses+S.tests)/S.read*100)+'%)</span></div></div>'+
+  '<div class="reach-bar" role="img" aria-label="Of '+S.read+' citations read: '+W.map(function(w){return w[3]+' '+w[1].toLowerCase()}).join(', ')+'">'+W.map(function(w){return '<i style="flex:'+w[3]+';background:'+w[4]+'"></i>'}).join('')+'</div>'+
+  '<ul class="reach-key">'+W.map(function(w){return '<li><i style="background:'+w[4]+'"></i><b>'+w[3]+'</b> '+esc(w[1])+' <span>'+esc(w[2])+'</span></li>'}).join('')+'</ul>'+
+  '<p class="sub">Only citations whose text could be read are counted here ('+fmt(S.read)+' of the citations found), so the split shows the pattern, not every citation.</p></div>';
  var top='<div class="card reach-top"><h3>Papers among the most cited in their field</h3><p class="sub">Percentile against papers from the same field and year, from OpenAlex. '+esc(X.rule)+'</p><ol class="reach-list">'+X.top.map(function(p){var t=p.t.length>230?p.t.slice(0,p.t.lastIndexOf(' ',225))+'…':p.t;return '<li><span class="chip pct static">Top '+p.top+'%</span><div>'+(p.u?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>':esc(t))+' <a class="reach-v" href="'+esc(p.oa)+'" target="_blank" rel="noopener">Check on OpenAlex ('+p.p+'th percentile)</a></div></li>'}).join('')+'</ol></div>';
- var up='<div class="card reach-up"><h3>How others use his work</h3><p class="sub">Examples from independent groups, with his own papers and his co-authors’ left out. Each line says what the citing paper does with the work, judged from the sentence that cites it.</p>'+X.uptake.map(function(g){return '<div class="reach-g"><h4><a href="'+esc(g.wu)+'" target="_blank" rel="noopener">'+esc(g.w)+'</a></h4><ul>'+g.u.map(function(x){return '<li>'+esc(x[0])+'. <a href="'+esc(x[2])+'" target="_blank" rel="noopener"><i>'+esc(x[1].replace(/, (\d{4})$/,''))+'</i>, '+esc((x[1].match(/(\d{4})$/)||['',''])[1])+'</a></li>'}).join('')+'</ul></div>'}).join('')+'</div>';
- var note='<p class="foot-note">Sources: citation percentiles from <a href="https://openalex.org/A5059475074" target="_blank" rel="noopener">OpenAlex</a>; citing papers and the sentences that cite him found with Alert Scholar, '+esc(X.asof)+'. Alert Scholar found '+fmt(S.citing)+' papers citing his work ('+fmt(S.citing2026)+' in 2026, the most of any year). Of the '+fmt(S.read)+' citations whose text it could read, '+S.uses+' use his work and '+S.tests+' test or compare against it; the rest describe it ('+S.describes+') or mention it in passing ('+S.mentions+'). These examples show uptake; they are not a full count.</p>';
- el.innerHTML='<div class="two reach-two">'+top+up+'</div>'+note}
+ var up='<div class="card reach-up"><h3>How others use his work</h3><p class="sub">Examples from independent groups, with his own papers and his co-authors’ left out. Each line says what the citing paper does with the work, judged from the sentence that cites it.</p><div class="reach-gs">'+X.uptake.map(function(g){return '<div class="reach-g"><h4><a href="'+esc(g.wu)+'" target="_blank" rel="noopener">'+esc(g.w)+'</a></h4><ul>'+g.u.map(function(x){return '<li>'+esc(x[0])+'. <a href="'+esc(x[2])+'" target="_blank" rel="noopener"><i>'+esc(x[1].replace(/, (\d{4})$/,''))+'</i>, '+esc((x[1].match(/(\d{4})$/)||['',''])[1])+'</a></li>'}).join('')+'</ul></div>'}).join('')+'</div></div>';
+ var note='<p class="foot-note">Sources: citation percentiles from <a href="https://openalex.org/A5059475074" target="_blank" rel="noopener">OpenAlex</a>; citing papers and the sentences that cite him found with Alert Scholar, a citation-tracking service whose pages are private to the researcher, on '+esc(X.asof)+'. These examples show uptake; they are not a full count.</p>';
+ el.innerHTML=info+top+up+note}
 function impact(){sdgWheel();reach();
  if(!D.i2blocks||!$('i2-grid'))return;
  var B=D.i2blocks.map(function(b){var it=i2items(b[0]),n=0;Object.keys(it).forEach(function(k){n+=it[k].length});return {id:b[0],short:b[1],title:b[2],area:(b[3].match(/[A-Z]/g)||[]),dora:b[4],prompt:b[5],items:it,n:n}});
